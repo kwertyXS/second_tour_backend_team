@@ -1,10 +1,14 @@
 package ru.nto.team
 
+import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 
 // TODO: implement domain errors and validation errors. This only makes unfinished routes usable.
 class ApiException(val status: Int, message: String) : RuntimeException(message)
+
+@ResponseStatus(value = HttpStatus.UNAUTHORIZED)
+class UserNotAuthorized : RuntimeException("Данный код не найден")
 
 @RestControllerAdvice
 class ApiExceptionHandler {

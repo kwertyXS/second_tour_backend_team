@@ -18,7 +18,7 @@ import java.time.LocalDateTime
 class PassRequest(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    var id: Long = 0,
+    var id: Long? = null,
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "host_id")
@@ -39,9 +39,9 @@ class PassRequest(
 
     @Enumerated(EnumType.STRING)
     @Column(length = 20, nullable = false)
-    var status: RequestStatus,
+    var status: RequestStatus = RequestStatus.PENDING,
     @Column(nullable = true)
-    var comment: String?,
+    var comment: String? = null,
     @Column
     var createdAt: LocalDateTime,
     @Column

@@ -1,0 +1,18 @@
+@host = localhost:8080
+@code = 1111
+@host_id = 4
+POST {{host}}/api/{{code}}/requests
+
+{
+
+}
+###
+PATCH {{host}}/api/admin/requests/{{host_id}}
+Content-Type: application/json
+
+{
+  "status": "PENDING",
+  "comment": "erfsfsdf"
+}
+###
+GET {{host}}/api/{{code}}/auth

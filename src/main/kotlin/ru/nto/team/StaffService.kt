@@ -3,8 +3,11 @@ package ru.nto.team
 import org.springframework.stereotype.Service
 
 @Service
-class StaffService {
+class StaffService(
+    private val repository: StaffRepository
+) {
     fun profile(code: String): ProfileDto {
-        return ProfileDto()
+        val profile = repository.getByCode(code) ?: throw UserNotAuthorized()
+        return ProfileDto(name = profile.full_name)
     }
 }
