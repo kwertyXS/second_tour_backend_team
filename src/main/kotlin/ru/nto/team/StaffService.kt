@@ -4,5 +4,7 @@ import org.springframework.stereotype.Service
 
 @Service
 class StaffService {
-    fun profile(code: String): ProfileDto = throw ApiException(501, "Task not implemented")
+    fun profile(code: String): ProfileDto {
+        return ProfileDto()
+    }
 }

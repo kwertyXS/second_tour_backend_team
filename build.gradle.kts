@@ -4,6 +4,7 @@ plugins {
     kotlin("plugin.jpa") version "2.2.21"
     id("org.springframework.boot") version "3.5.7"
     id("io.spring.dependency-management") version "1.1.7"
+//    id("org.liquibase.gradle") version ""
 }
 group = "ru.nto"
 version = "1.0.0"
