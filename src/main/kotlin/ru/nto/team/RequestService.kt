@@ -58,19 +58,7 @@ class RequestService (
     fun details(code: String, id: Long): RequestDetailsDto {
         val hostId = staffRepository.getByCode(code)?.id ?: throw UserNotAuthorized()
         val request = passRequestRepository.getByHostIdAndId(hostId, id) ?: throw UserNotAuthorized()
-        return RequestDetailsDto(
-            id = request.id!!,
-            fullName = request.fullName,
-            phone = request.phone,
-            organization = request.organization,
-            purpose = request.purpose,
-            validFrom = request.validFrom,
-            validTo = request.validTo,
-            status = request.status,
-            comment = request.comment,
-            createdAt = request.createdAt,
-            updatedAt = request.updatedAt
-        )
+        return request.toRequestDetailsDto()
     }
     @Transactional
     fun create(code: String, body: CreateRequestBody): RequestDetailsDto {
@@ -107,6 +95,7 @@ class RequestService (
         val request = passRequestRepository.getById(id) ?: throw UserNotAuthorized()
         if (body.status != null) request.status = RequestStatus.valueOf(body.status)
         request.comment = body.comment
+        request.updatedAt = LocalDateTime.now(clock)
         val savedPass = passRequestRepository.save(request)
         return savedPass.toRequestDetailsDto()
     }

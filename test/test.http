@@ -16,3 +16,21 @@ Content-Type: application/json
 }
 ###
 GET {{host}}/api/{{code}}/auth
+###
+GET {{host}}/api/{{code}}/requests
+###
+GET {{host}}/api/{{code}}/requests?status=PENDING
+###
+GET {{host}}/api/{{code}}/requests/{{host_id}}
+###
+POST {{host}}/api/{{code}}/requests
+Content-Type: application/json
+
+{
+  "fullName": "Дим димыч",
+  "phone": "+7005553535",
+  "organization": "ООО тмыв денег",
+  "purpose": "Дим димыч",
+  "validFrom": "17.02.2026",
+  "validTo": "17.11.2026"
+}
