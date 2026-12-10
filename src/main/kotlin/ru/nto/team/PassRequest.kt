@@ -40,7 +40,7 @@ class PassRequest(
     @Enumerated(EnumType.STRING)
     @Column(length = 20, nullable = false)
     var status: RequestStatus = RequestStatus.PENDING,
-    @Column(nullable = true)
+    @Column(nullable = true, length = 500)
     var comment: String? = null,
     @Column
     var createdAt: LocalDateTime,
