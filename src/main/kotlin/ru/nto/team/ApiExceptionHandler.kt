@@ -10,6 +10,10 @@ class ApiException(val status: Int, message: String) : RuntimeException(message)
 @ResponseStatus(value = HttpStatus.UNAUTHORIZED)
 class UserNotAuthorized : RuntimeException("Данный код не найден")
 
+@ResponseStatus(value = HttpStatus.CONFLICT)
+class StatusChangeNotAllowed : RuntimeException("Данный переход статуса не предусмотрен")
+
+
 @RestControllerAdvice
 class ApiExceptionHandler {
     @ExceptionHandler(ApiException::class)

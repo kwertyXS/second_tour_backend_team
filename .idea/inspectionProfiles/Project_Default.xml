@@ -5,6 +5,7 @@
       <option name="customHeaders">
         <set>
           <option value="&quot;status&quot;" />
+          <option value="X-Admin-Key" />
         </set>
       </option>
     </inspection_tool>

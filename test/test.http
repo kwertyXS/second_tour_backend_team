@@ -1,36 +1,42 @@
 @host = localhost:8080
 @code = 1111
-@host_id = 4
-POST {{host}}/api/{{code}}/requests
-
-{
-
-}
-###
-PATCH {{host}}/api/admin/requests/{{host_id}}
-Content-Type: application/json
-
-{
-  "status": "PENDING",
-  "comment": "erfsfsdf"
-}
+@id = 4
+#POST {{host}}/api/{{code}}/requests
+#
+#{
+#
+#}
 ###
 GET {{host}}/api/{{code}}/auth
 ###
 GET {{host}}/api/{{code}}/requests
-###
+###PENDING
 GET {{host}}/api/{{code}}/requests?status=PENDING
 ###
-GET {{host}}/api/{{code}}/requests/{{host_id}}
+GET {{host}}/api/{{code}}/requests/{{id}}
 ###
 POST {{host}}/api/{{code}}/requests
 Content-Type: application/json
 
 {
   "fullName": "Дим димыч",
-  "phone": "+7005553535",
+  "phone": "+78005553535",
   "organization": "ООО тмыв денег",
   "purpose": "Дим димыч",
-  "validFrom": "17.02.2026",
-  "validTo": "17.11.2026"
+  "validFrom": "2027-12-25T12:55:00",
+  "validTo": "2027-12-25T18:55:00"
 }
+
+###
+POST {{host}}/api/{{code}}/requests/{{id}}/cancel
+
+###
+PATCH {{host}}/api/admin/requests/{{id}}
+Content-Type: application/json
+X-Admin-Key:teaching-admin
+
+{
+  "status": "APPROVED",
+  "comment": null
+}
+###
