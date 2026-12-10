@@ -7,7 +7,7 @@ class StaffService(
     private val repository: StaffRepository
 ) {
     fun profile(code: String): ProfileDto {
-        val profile = repository.getByCode(code) ?: throw UserNotAuthorized()
+        val profile = repository.getStuff(code)
         return ProfileDto(name = profile.full_name)
     }
 }

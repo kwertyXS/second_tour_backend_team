@@ -10,8 +10,8 @@
 GET {{host}}/api/{{code}}/auth
 ###
 GET {{host}}/api/{{code}}/requests
-###PENDING
-GET {{host}}/api/{{code}}/requests?status=PENDING
+###
+GET {{host}}/api/{{code}}/requests?status=CANCELLED
 ###
 GET {{host}}/api/{{code}}/requests/{{id}}
 ###
@@ -33,7 +33,7 @@ POST {{host}}/api/{{code}}/requests/{{id}}/cancel
 ###
 PATCH {{host}}/api/admin/requests/{{id}}
 Content-Type: application/json
-X-Admin-Key:teaching-admin
+#X-Admin-Key:teaching-admin
 
 {
   "status": "APPROVED",
