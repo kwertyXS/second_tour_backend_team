@@ -12,4 +12,5 @@ interface StaffRepository : JpaRepository<Staff, Long> {
 interface PassRequestRepository : JpaRepository<PassRequest, Long> {
     fun getAllByHostId(host: Long) : List<PassRequest>
     fun findByHostIdAndId(hostId: Long, id: Long) : PassRequest?
+    fun findAllByHostId(id: Long): List<PassRequest>
 }

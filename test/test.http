@@ -23,8 +23,8 @@ Content-Type: application/json
   "phone": "+78005553535",
   "organization": "ООО тмыв денег",
   "purpose": "Дим димыч",
-  "validFrom": "2027-12-25T12:55:00",
-  "validTo": "2027-12-25T18:55:00"
+  "validFrom": "2027-12-27T12:55:00",
+  "validTo": "2027-12-27T18:55:00"
 }
 
 ###

@@ -11,6 +11,7 @@ sealed class ApiException(val status: Int, message: String) : RuntimeException(m
     class StatusNotAllowed : ApiException(409, "Status not allowed")
     class InvalidStatus : ApiException(400, "Invalid status")
     class RequestNotFound : ApiException(404, "Request not found")
+    class DuplicateRequest : ApiException(409, "Duplicate request")
 }
 
 
